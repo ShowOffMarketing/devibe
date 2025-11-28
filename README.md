@@ -8,9 +8,13 @@ Never again wonder why your CPU is at 120% because you forgot to close that Next
 
 ## What Does It Do?
 
-- **Shows active server count** in your menu bar
-- **Auto-detects** Node.js, Next.js, React, Flask, Django, Rails, and more
-- **One-click kill** for individual servers or all at once
+- **Shows active server count** in your menu bar with CPU usage
+- **Auto-detects** Node.js, Next.js, Vite, Flask, Django, Rails, and more
+- **Server type icons** - distinguish Live Preview, API, Claude Code, and VS Code processes
+- **Project name detection** - see which project each server belongs to
+- **Child process visibility** - see the full process tree, not just parents
+- **Smart kill** - kill parents (cascades to children) or children (surgical)
+- **Resource monitoring** - memory usage, CPU %, and stale process detection
 - **Runs silently** in the background - no terminal windows
 - **Auto-refreshes** every 5 seconds
 
@@ -54,13 +58,50 @@ That's it! Devibe will start immediately and run on every login.
 
 ## Features
 
+### Server Type Detection
+
+Devibe categorizes your servers with distinct icons:
+
+- 🌐 **Live Preview** - Frontend dev servers (Next.js, Vite, Webpack, etc.)
+- ⚡ **API Server** - Backend servers (Flask, Django, FastAPI, Express, etc.)
+- 🤖 **Claude Code** - Claude Code / MCP sessions
+- 🖥️ **VS Code** - VS Code internal processes (Pylance, TypeScript, etc.)
+- 📦 **Dev Server** - Other development servers
+
+### Smart Project Detection
+
+- Automatically detects project names from working directories
+- Skips build folders (dist, node_modules, frontend, backend, etc.)
+- Shows the actual project name, not subfolder names
+
+### Process Tree Visibility
+
+- See child processes indented under their parents
+- Example: `npm run dev` parent with its actual server child
+- Know exactly what will be killed before you click
+
+### Intelligent Kill Options
+
+- **Kill parent** → Cascades to all children (force-kills entire tree)
+- **Kill child only** → Surgical kill, leaves parent and siblings alive
+- Uses SIGKILL for reliable termination (no more zombie servers!)
+
+### Resource Monitoring
+
+- Memory usage (MB/GB) for each process
+- CPU percentage in real-time
+- **[STALE]** indicator for potential zombies:
+  - Running >24 hours
+  - >120 minutes CPU time
+  - >2GB memory usage
+
 ### Auto-Detection
 
 Devibe automatically detects servers from:
 
 - **Node.js**: Express, Fastify, etc.
-- **Frontend**: Next.js, React (CRA, Vite), Angular
-- **Python**: Flask, Django, Uvicorn, Gunicorn
+- **Frontend**: Next.js, React, Vite, Webpack, Parcel, Nuxt, Gatsby
+- **Python**: Flask, Django, Uvicorn, Gunicorn, FastAPI
 - **Ruby**: Rails, Puma
 - **PHP** servers
 - **Go** servers
@@ -68,11 +109,12 @@ Devibe automatically detects servers from:
 
 ### Menu Bar Interface
 
-Click the menu bar icon to:
-- View all active servers with port numbers
-- Kill individual servers
-- Kill all servers at once (⚠️ be careful!)
-- Manually refresh the list
+Click the menu bar icon to see:
+- Server count and total CPU usage
+- All active servers with type icons, project names, and resources
+- Parent-child relationships with indentation
+- Kill options for each server
+- "Kill All Servers" for a fresh start
 
 ### Silent Operation
 
@@ -92,9 +134,10 @@ After installation, Devibe runs automatically:
 
 ### Killing Servers
 
-- Click the icon to see all servers
-- Click "Kill server on port XXXX" for specific servers
-- Use "⚠️ Kill All Servers" to stop everything
+- Click the icon to see all servers with their type icons and project names
+- **For parent servers**: "Kill :PORT (+ N children)" - kills the entire process tree
+- **For child servers**: "Kill :PORT only" - surgical kill, leaves parent alive
+- Use "⚠️ Kill All Servers" to stop everything at once
 
 ### Managing Devibe
 
