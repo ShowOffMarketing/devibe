@@ -111,14 +111,15 @@ class ServerInfo:
     @property
     def is_stale(self) -> bool:
         """Check if this server might be a zombie/stale process"""
-        # Stale if: >24hrs old OR >60min CPU time OR >1GB memory
+        # Stale if: >24hrs old OR >120min CPU time OR >2GB memory
+        # Thresholds set higher to avoid false positives with modern dev servers
         if self.start_time:
             age_hours = (time.time() - self.start_time) / 3600
             if age_hours > 24:
                 return True
-        if self.cpu_time_mins > 60:
+        if self.cpu_time_mins > 120:
             return True
-        if self.memory_mb > 1024:  # 1GB
+        if self.memory_mb > 2048:  # 2GB
             return True
         return False
 

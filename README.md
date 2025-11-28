@@ -92,8 +92,8 @@ Devibe categorizes your servers with distinct icons:
 - CPU percentage in real-time
 - **[STALE]** indicator for potential zombies:
   - Running >24 hours
-  - >60 minutes CPU time
-  - >1GB memory usage
+  - >120 minutes CPU time
+  - >2GB memory usage
 
 ### Auto-Detection
 
