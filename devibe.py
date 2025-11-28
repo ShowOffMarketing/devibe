@@ -65,7 +65,8 @@ BUILD_FOLDERS = {
     'dist', 'build', 'out', 'output', '.next', '.nuxt', '.output',
     'node_modules', '.cache', 'coverage', 'public', 'static',
     'src', 'lib', 'app', 'pages', 'components', 'server', 'client',
-    '.git', '.svn', 'tmp', 'temp', 'logs', 'log'
+    '.git', '.svn', 'tmp', 'temp', 'logs', 'log',
+    'frontend', 'backend', 'api', 'web', 'www'  # Common project subdirectories
 }
 
 # Project marker files - if a folder has these, it's likely a project root
